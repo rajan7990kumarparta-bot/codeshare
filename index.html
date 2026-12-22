@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>CodeBase — Code Share Karo, Code Seekho</title>
+<title>CodeShare — Code Share Karo, Code Seekho</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -224,7 +224,7 @@ footer{border-top:1px solid var(--line2);background:var(--bg2)}
 
 <header>
   <div class="nav">
-    <a class="logo" href="#" onclick="showView('explore');return false"><span class="logo-mark">&lt;/&gt;</span>Code<span>Base</span></a>
+    <a class="logo" href="#" onclick="showView('explore');return false"><span class="logo-mark">&lt;/&gt;</span>Code<span>Share</span></a>
     <nav class="nav-links" aria-label="Main">
       <button data-nav="explore" class="active" onclick="showView('explore')">Explore</button>
       <button data-nav="playground" onclick="showView('playground')">Playground</button>
@@ -264,7 +264,7 @@ footer{border-top:1px solid var(--line2);background:var(--bg2)}
       <div class="hero-code" aria-hidden="true">
         <div class="win-bar">
           <span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span>
-          <span class="fname">hello-codebase.js</span>
+          <span class="fname">hello-codeshare.js</span>
           <span class="live"><i></i>STARTER</span>
         </div>
         <pre class="code" id="hero-code"></pre>
@@ -397,7 +397,7 @@ footer{border-top:1px solid var(--line2);background:var(--bg2)}
 
 <footer>
   <div class="foot">
-    <span class="logo"><span class="logo-mark" style="width:27px;height:27px;font-size:12px;border-radius:7px">&lt;/&gt;</span>Code<span>Base</span></span>
+    <span class="logo"><span class="logo-mark" style="width:27px;height:27px;font-size:12px;border-radius:7px">&lt;/&gt;</span>Code<span>Share</span></span>
     <span>Code share karo, code seekho — developers ki khuli community.</span>
     <nav>
       <button onclick="showView('explore')">Explore</button>
@@ -654,7 +654,7 @@ function showView(name){
 
 /* ---------------- playground ---------------- */
 var pg={ tab:"html",
-  html:'<div class="card">\n  <h1>Namaste, CodeBase!</h1>\n  <p>Button dabao aur dekho kya hota hai.</p>\n  <button id="btn">Click karo</button>\n  <p id="count">0 baar click hua</p>\n</div>',
+  html:'<div class="card">\n  <h1>Namaste, CodeShare!</h1>\n  <p>Button dabao aur dekho kya hota hai.</p>\n  <button id="btn">Click karo</button>\n  <p id="count">0 baar click hua</p>\n</div>',
   css:'body {\n  font-family: system-ui, sans-serif;\n  display: grid; place-items: center;\n  min-height: 100vh; margin: 0;\n  background: #0d1117; color: #e6edf3;\n}\n.card { text-align: center; padding: 32px; }\nbutton {\n  background: #238636; color: #fff; border: 0;\n  padding: 12px 26px; border-radius: 9px;\n  font-size: 16px; cursor: pointer;\n}\nbutton:hover { background: #2ea043; }',
   js:'let n = 0;\ndocument.getElementById("btn")\n  .addEventListener("click", () => {\n    n++;\n    document.getElementById("count").textContent =\n      n + " baar click hua";\n  });'
 };
@@ -722,13 +722,13 @@ function publishSnippet(e){
 
 /* ---------------- init ---------------- */
 $("hero-code").innerHTML=highlight(
-"// CodeBase par swagat hai\n"+
+"// CodeShare par swagat hai\n"+
 "const developer = {\n"+
 "  naam: 'Aap',\n"+
 "  skill: 'jo bhi aata hai',\n"+
 "};\n\n"+
 "function shareKaro(code) {\n"+
-"  return codebase.publish(code);\n"+
+"  return codeshare.publish(code);\n"+
 "  // duniya bhar ke developers\n"+
 "  // aapka code use karenge\n"+
 "}");
