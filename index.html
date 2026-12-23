@@ -317,7 +317,7 @@ footer{border-top:1px solid var(--line2);background:var(--bg2)}
         <form class="searchbar" onsubmit="event.preventDefault();document.getElementById('feed').scrollIntoView({behavior:'smooth'})">
           <div class="field">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#8b949e" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-            <input id="search" type="search" placeholder="Code search karo — jaise 'debounce', 'login', 'api'…" aria-label="Code search">
+            <input id="search" type="search" placeholder="Code search karo — jaise 'debounce', 'login', 'api'… ( / dabakar search karo)" aria-label="Code search">
           </div>
           <button class="btn btn-green" type="submit" style="padding:10px 22px">Search</button>
         </form>
@@ -353,8 +353,8 @@ footer{border-top:1px solid var(--line2);background:var(--bg2)}
       <div class="feed-head">
         <h2 id="feed-title">Trending code</h2>
         <div class="tabs" role="tablist" aria-label="Sort">
-          <button data-sort="trending" class="active" onclick="setSort('trending',this)">Trending</button>
-          <button data-sort="new" onclick="setSort('new',this)">Naya</button>
+          <button data-sort="trending" onclick="setSort('trending',this)">Trending</button>
+          <button data-sort="new" class="active" onclick="setSort('new',this)">Naya</button>
           <button data-sort="liked" onclick="setSort('liked',this)">Sabse liked</button>
         </div>
         <span class="sub" id="feed-sub"></span>
@@ -571,6 +571,18 @@ var LANG_COLORS = {JavaScript:"#f1e05a",TypeScript:"#3178c6",Python:"#3572A5","H
 var EXT = {JavaScript:"js",TypeScript:"ts",Python:"py","HTML/CSS":"html",React:"jsx","Node.js":"js",Java:"java","C++":"cpp",Go:"go",SQL:"sql",PHP:"php",Flutter:"dart",Rust:"rs",Other:"txt"};
 
 var snippets = [
+{id:17,title:"Password strength checker — regex se",author:"starter-collection",lang:"Python",topic:"Security",
+ desc:"Password me capital letter, number aur symbol hai ya nahi check karta hai, aur kamzor password par wajah bhi batata hai.",
+ tags:["password","regex","security"],likes:12,forks:2,ageH:1,
+ code:"import re\n\ndef check_password(pw):\n    problems = []\n    if len(pw) < 8:\n        problems.append('Kam se kam 8 akshar rakho')\n    if not re.search(r'[A-Z]', pw):\n        problems.append('Ek capital letter rakho')\n    if not re.search(r'\\d', pw):\n        problems.append('Ek number rakho')\n    if not re.search(r'[^A-Za-z0-9]', pw):\n        problems.append('Ek symbol rakho, jaise @ ya #')\n    return problems or 'Strong password'\n\n# Use:\nprint(check_password('abc'))        # problems ki list\nprint(check_password('Abc@1234'))   # Strong password"},
+{id:18,title:"Bracket balance check — stack se, interview wala",author:"starter-collection",lang:"C++",topic:"Data Structures",
+ desc:"Brackets (), {} aur [] sahi order me band hue ya nahi, stack se check karo — interview me baar-baar poochha jata hai.",
+ tags:["stack","interview","cpp"],likes:15,forks:3,ageH:1,
+ code:"#include <bits/stdc++.h>\nusing namespace std;\n\nbool isBalanced(string s) {\n    stack<char> st;\n    for (char c : s) {\n        if (c == '(' || c == '{' || c == '[') {\n            st.push(c);  // khula bracket yaad rakho\n        } else if (c == ')' || c == '}' || c == ']') {\n            if (st.empty()) return false;\n            char top = st.top(); st.pop();\n            if ((c == ')' && top != '(') ||\n                (c == '}' && top != '{') ||\n                (c == ']' && top != '['))\n                return false;  // galat jodi band hui\n        }\n    }\n    return st.empty();  // kuch khula reh gaya to false\n}\n\n// isBalanced(\"{[()]}\")  -> true\n// isBalanced(\"{[(])}\")  -> false"},
+{id:19,title:"Array groupBy — data ko category me baanto",author:"starter-collection",lang:"JavaScript",topic:"Utilities",
+ desc:"Users ya products ki list ko ek key se group karo — ek hi reduce se, bina kisi library ke.",
+ tags:["array","groupby","javascript"],likes:9,forks:1,ageH:1,
+ code:"function groupBy(arr, key) {\n  return arr.reduce((groups, item) => {\n    const group = item[key];\n    if (!groups[group]) groups[group] = [];\n    groups[group].push(item);\n    return groups;\n  }, {});\n}\n\n// Use:\nconst users = [\n  { name: 'Ram', city: 'Delhi' },\n  { name: 'Shyam', city: 'Mumbai' },\n  { name: 'Geeta', city: 'Delhi' },\n];\ngroupBy(users, 'city');\n// { Delhi: [Ram, Geeta], Mumbai: [Shyam] }"},
 {id:1,title:"Debounce function — search input ke liye",author:"starter-collection",lang:"JavaScript",topic:"Utilities",
  desc:"User type karna band kare tabhi API call ho. Search box, resize aur scroll events me baar-baar call rokne ka sabse saaf tareeka.",
  tags:["debounce","search","performance"],likes:482,forks:96,ageH:5,
@@ -637,7 +649,7 @@ var snippets = [
  code:"const unique = (arr) => [...new Set(arr)];\n\nunique([1, 2, 2, 3, 1, 4]);\n// [1, 2, 3, 4]\n\nunique(['ram', 'shyam', 'ram']);\n// ['ram', 'shyam']"}
 ];
 
-var state = { lang:"All", topic:"All", sort:"trending", query:"", savedOnly:false,
+var state = { lang:"All", topic:"All", sort:"new", query:"", savedOnly:false,
               liked:{}, saved:{}, nextId:100 };
 var TOPICS = ["All","Frontend","Backend","Data","Utilities","Algorithms"];
 
@@ -805,6 +817,16 @@ function closeModal(){
   try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){}
 }
 document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeModal(); });
+/* "/" dabate hi search box focus — jab user kahin type na kar raha ho */
+document.addEventListener("keydown",function(e){
+  if(e.key!=="/" || e.ctrlKey || e.metaKey || e.altKey) return;
+  var t=e.target;
+  if(t && (t.tagName==="INPUT" || t.tagName==="TEXTAREA" || t.tagName==="SELECT" || t.isContentEditable)) return;
+  if($("overlay").classList.contains("show")) return;
+  e.preventDefault();
+  if(!$("view-explore").classList.contains("show")) showView("explore");
+  $("search").focus();
+});
 $("search").addEventListener("input",function(e){ state.query=e.target.value; state.savedOnly=false; $("feed-title").textContent="Trending code"; renderCards(); });
 
 /* ---------------- views ---------------- */
@@ -916,7 +938,9 @@ var CHALLENGES = [
   {title:"To-do list ka pehla version", desc:"Input me kaam likho, Add dabao, list me jud jaye. Kisi item par click karne se wo kata hua (done) dikhe.", starter:"html"},
   {title:"Random rang badalne wala button", desc:"Button dabate hi page ka background koi naya random rang le le, aur rang ka code bhi screen par dikhe.", starter:"js"},
   {title:"Countdown timer 10 se 0 tak", desc:"Start dabane par 10 se ginati ulta chale, 0 par 'Ho gaya!' dikhe. setInterval ka sahi use seekhne ka best tareeka.", starter:"js"},
-  {title:"Glass card apne naam ke saath", desc:"Upar wale glassmorphism snippet ko fork karo aur apne naam, photo ki jagah emoji-free avatar aur ek line ke intro ke saath apna profile card banao.", starter:"css"}
+  {title:"Glass card apne naam ke saath", desc:"Upar wale glassmorphism snippet ko fork karo aur apne naam, photo ki jagah emoji-free avatar aur ek line ke intro ke saath apna profile card banao.", starter:"css"},
+  {title:"Palindrome check karo — string ulta karke", desc:"Ek word ulta karke dekho wahi banta hai ya nahi; 'madam', 'level' jaise words try karo.", starter:"js"},
+  {title:"Ek simple calculator banao — HTML + JS", desc:"Do number lo, + - * / wale button dabao aur answer dikhao; zero se divide par '0 se divide nahi hota' dikhao.", starter:"html"}
 ];
 var todayChallenge = CHALLENGES[Math.floor(Date.now()/86400000) % CHALLENGES.length];
 function renderChallenge(){
