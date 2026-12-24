@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#010409">
 <title>CodeShare — Free Code Snippets Share Karo, Code Seekho | Python, JavaScript, React</title>
-<meta name="description" content="CodeShare par free ready-made code snippets copy karo aur apna code share karo — Python, JavaScript, React, Node.js, SQL aur HTML/CSS ke examples Hindi me samjhaye gaye. Bina install kiye online Playground me code chalao bhi.">
+<meta name="description" content="CodeShare par 25 free ready-made code snippets copy karo aur apna code share karo — Python, JavaScript, React, Node.js, SQL aur HTML/CSS ke examples Hindi me samjhaye gaye. Bina install kiye online Playground me code chalao bhi.">
 <meta name="keywords" content="code share, free code snippets, python code examples, javascript code, react hooks example, code seekho hindi me, programming hindi, online code playground, api code example, sql query examples">
 <meta name="robots" content="index, follow">
 <meta name="author" content="CodeShare">
@@ -17,7 +17,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CodeShare">
 <meta property="og:title" content="CodeShare — Code share karo, code seekho">
-<meta property="og:description" content="Free ready-made code snippets copy karo, apna code duniya ke saath share karo, aur Playground me bina install kiye code chalao.">
+<meta property="og:description" content="25 free ready-made code snippets copy karo, apna code duniya ke saath share karo, aur Playground me bina install kiye code chalao.">
 <meta property="og:url" content="https://rajan7990kumarparta-bot.github.io/codeshare/">
 <meta property="og:image" content="https://rajan7990kumarparta-bot.github.io/codeshare/assets/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -139,6 +139,7 @@ pre.code{max-width:100%}
 .card .meta{color:var(--muted);font-size:13px;margin-top:2px}
 .card .desc{color:var(--muted);font-size:14px;line-height:1.55;margin:8px 18px 0}
 .lang-badge{margin-left:auto;flex:none;display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--muted);border:1px solid var(--line2);background:#0d1117;padding:4px 10px;border-radius:20px}
+.new-badge{display:inline-block;vertical-align:2px;margin-left:8px;font-size:11px;font-weight:700;letter-spacing:.03em;color:#fff;background:var(--green2);border:1px solid #2ea04366;padding:2px 8px;border-radius:20px;white-space:nowrap}
 .card pre.code{background:#0d1117;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);margin-top:14px;max-height:190px;overflow:hidden;position:relative;font-size:12.5px}
 .card pre.code::after{content:"";position:absolute;left:0;right:0;bottom:0;height:44px;background:linear-gradient(transparent,#0d1117)}
 .tags{display:flex;gap:7px;flex-wrap:wrap;padding:12px 18px 0}
@@ -484,7 +485,7 @@ footer{border-top:1px solid var(--line2);background:var(--bg2)}
             <label for="f-lang">Language</label>
             <select id="f-lang">
               <option>JavaScript</option><option>TypeScript</option><option>Python</option>
-              <option>HTML/CSS</option><option>React</option><option>Node.js</option>
+              <option>HTML/CSS</option><option>HTML</option><option>React</option><option>Node.js</option>
               <option>Java</option><option>C++</option><option>Go</option><option>SQL</option>
               <option>PHP</option><option>Flutter</option><option>Rust</option><option>Other</option>
             </select>
@@ -527,6 +528,7 @@ footer{border-top:1px solid var(--line2);background:var(--bg2)}
   <div class="foot">
     <span class="logo"><span class="logo-mark" style="width:27px;height:27px;font-size:12px;border-radius:7px">&lt;/&gt;</span>Code<span>Share</span></span>
     <span>Code share karo, code seekho — developers ki khuli community.</span>
+    <span>Last updated: 24 December 2026</span>
     <nav aria-label="Footer">
       <button onclick="showView('explore')">Explore</button>
       <button onclick="showView('playground')">Playground</button>
@@ -567,10 +569,34 @@ footer{border-top:1px solid var(--line2);background:var(--bg2)}
 <script>
 "use strict";
 /* ---------------- data: starter collection ---------------- */
-var LANG_COLORS = {JavaScript:"#f1e05a",TypeScript:"#3178c6",Python:"#3572A5","HTML/CSS":"#e34c26",React:"#61dafb","Node.js":"#3fb950",Java:"#b07219","C++":"#f34b7d",Go:"#00ADD8",SQL:"#e38c00",PHP:"#4F5D95",Flutter:"#02569B",Rust:"#dea584",Other:"#8b949e"};
-var EXT = {JavaScript:"js",TypeScript:"ts",Python:"py","HTML/CSS":"html",React:"jsx","Node.js":"js",Java:"java","C++":"cpp",Go:"go",SQL:"sql",PHP:"php",Flutter:"dart",Rust:"rs",Other:"txt"};
+var LANG_COLORS = {JavaScript:"#f1e05a",TypeScript:"#3178c6",Python:"#3572A5","HTML/CSS":"#e34c26",HTML:"#e34c26",React:"#61dafb","Node.js":"#3fb950",Java:"#b07219","C++":"#f34b7d",Go:"#00ADD8",SQL:"#e38c00",PHP:"#4F5D95",Flutter:"#02569B",Rust:"#dea584",CSS:"#1572B6",Other:"#8b949e"};
+var EXT = {JavaScript:"js",TypeScript:"ts",Python:"py","HTML/CSS":"html",HTML:"html",React:"jsx","Node.js":"js",Java:"java","C++":"cpp",Go:"go",SQL:"sql",PHP:"php",Flutter:"dart",Rust:"rs",CSS:"css",Other:"txt"};
 
 var snippets = [
+{id:23,title:"Bulk file rename — ek folder ke saare files ek saath",author:"starter-collection",lang:"Python",topic:"Utilities",isNew:true,
+ desc:"Ek folder ke saare JPG files ko photo_001, photo_002... naam do — ek loop me, bina kisi tool ke.",
+ tags:["file","rename","python"],likes:0,forks:0,ageH:0,
+ code:"from pathlib import Path\n\nfolder = Path(\"photos\")  # jis folder ke files rename karne hain\nfiles = sorted(p for p in folder.glob(\"*.jpg\")\n               if not p.name.startswith(\"photo_\"))\nfor i, f in enumerate(files, start=1):\n    f.rename(folder / f\"photo_{i:03d}.jpg\")\nprint(f\"{len(files)} files rename ho gayi\")"},
+{id:24,title:"Fetch with timeout — AbortController se",author:"starter-collection",lang:"JavaScript",topic:"Frontend",isNew:true,
+ desc:"Slow API par fetch hamesha ke liye atak na jaye — 5 second me jawab na aaye to request khud cancel ho jati hai.",
+ tags:["fetch","timeout","abortcontroller"],likes:0,forks:0,ageH:0,
+ code:"async function fetchWithTimeout(url, ms = 5000) {\n  const controller = new AbortController();\n  const timer = setTimeout(() => controller.abort(), ms);\n  try {\n    const res = await fetch(url, { signal: controller.signal });\n    return await res.json();\n  } finally {\n    clearTimeout(timer);\n  }\n}\n\nfetchWithTimeout(\"https://api.github.com/users/octocat\")\n  .then(data => console.log(data.login))\n  .catch(err => console.log(\"Timeout ya error:\", err.name));"},
+{id:25,title:"Responsive photo gallery — CSS Grid, bina media query ke",author:"starter-collection",lang:"CSS",topic:"Frontend",isNew:true,
+ desc:"Screen chhoti ho ya badi, gallery khud columns badal leti hai — ek bhi media query likhne ki zaroorat nahi.",
+ tags:["css-grid","gallery","responsive"],likes:0,forks:0,ageH:0,
+ code:".gallery {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));\n  gap: 12px;\n}\n.gallery img {\n  width: 100%;\n  aspect-ratio: 4 / 3;\n  object-fit: cover;\n  border-radius: 10px;\n}\n\n<div class=\"gallery\">\n  <img src=\"photo1.jpg\" alt=\"Photo 1\">\n  <img src=\"photo2.jpg\" alt=\"Photo 2\">\n  <img src=\"photo3.jpg\" alt=\"Photo 3\">\n</div>"},
+{id:20,title:"JSON file padho aur likho — 10 line me",author:"starter-collection",lang:"Python",topic:"File Handling",isNew:true,
+ desc:"Python me dictionary ko JSON file me save karo aur wapas padho — settings ya chhota data save karne ka sabse aasan tareeka.",
+ tags:["json","file","python"],likes:0,forks:0,ageH:0,
+ code:"import json\n\ndata = {\"naam\": \"Rajan\", \"sheher\": \"Delhi\", \"skills\": [\"Python\", \"JS\"]}\n\n# File me likho\nwith open(\"profile.json\", \"w\") as f:\n    json.dump(data, f, indent=2)\n\n# File se padho\nwith open(\"profile.json\") as f:\n    wapas = json.load(f)\n\nprint(wapas[\"naam\"])  # Rajan\nprint(wapas[\"skills\"])  # ['Python', 'JS']"},
+{id:21,title:"Throttle function — scroll ke liye, debounce se alag",author:"starter-collection",lang:"JavaScript",topic:"Utilities",isNew:true,
+ desc:"Debounce wait karta hai, throttle har fixed time par ek baar chalata hai — scroll aur resize jaise baar-baar hone wale events ke liye sahi.",
+ tags:["throttle","performance","javascript"],likes:0,forks:0,ageH:0,
+ code:"function throttle(fn, delay) {\n  let lastCall = 0;\n  return function (...args) {\n    const now = Date.now();\n    if (now - lastCall >= delay) {\n      lastCall = now;\n      fn.apply(this, args);\n    }\n  };\n}\n\n// Scroll par har 200ms me ek baar chalega, har pixel par nahi\nwindow.addEventListener(\"scroll\", throttle(() => {\n  console.log(\"scroll:\", window.scrollY);\n}, 200));"},
+{id:22,title:"Responsive navbar — bina JavaScript ke",author:"starter-collection",lang:"HTML",topic:"CSS",isNew:true,
+ desc:"Checkbox trick se mobile par menu khulta-band hota hai — bina ek line JavaScript ke, sirf HTML aur CSS se.",
+ tags:["navbar","responsive","css"],likes:0,forks:0,ageH:0,
+ code:"<nav class=\"navbar\">\n  <a href=\"#\" class=\"logo\">MeriSite</a>\n  <input type=\"checkbox\" id=\"menu-toggle\">\n  <label for=\"menu-toggle\" class=\"menu-btn\">☰</label>\n  <ul class=\"menu\">\n    <li><a href=\"#\">Home</a></li>\n    <li><a href=\"#\">About</a></li>\n    <li><a href=\"#\">Contact</a></li>\n  </ul>\n</nav>\n\n<style>\n#menu-toggle { display: none; }\n.menu-btn { display: none; cursor: pointer; font-size: 24px; }\n.menu { display: flex; gap: 20px; list-style: none; }\n@media (max-width: 600px) {\n  .menu-btn { display: block; }\n  .menu { display: none; flex-direction: column; }\n  #menu-toggle:checked ~ .menu { display: flex; }\n}\n</style>"},
 {id:17,title:"Password strength checker — regex se",author:"starter-collection",lang:"Python",topic:"Security",
  desc:"Password me capital letter, number aur symbol hai ya nahi check karta hai, aur kamzor password par wajah bhi batata hai.",
  tags:["password","regex","security"],likes:12,forks:2,ageH:1,
@@ -658,7 +684,7 @@ function $(id){ return document.getElementById(id); }
 function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 function highlight(code){
   var out = esc(code);
-  out = out.replace(/(\/\/[^\n]*|#[^\n]*|--[^\n]*)/g, "\u0001$1\u0002");
+  out = out.replace(/(\/\/[^\n]*|#(?=\s)[^\n]*|--[^\n]*)/g, "\u0001$1\u0002");
   out = out.replace(/(&#39;|')([^'\n]*)(')/g, "\u0003$1$2$3\u0004");
   out = out.replace(/(&quot;|")([^"\n]*)(")/g, "\u0003$1$2$3\u0004");
   out = out.replace(/\b(const|let|var|function|return|if|else|for|while|new|class|extends|import|from|export|default|async|await|try|catch|throw|def|print|package|func|type|interface|int|void|public|static|SELECT|FROM|WHERE|GROUP BY|ORDER BY|WITH|AS|OVER|PARTITION BY|DESC|SUM|ROW_NUMBER|useState|useEffect)\b/g, '<span class="tok-k">$1</span>');
@@ -733,7 +759,7 @@ function renderCards(){
   $("cards").innerHTML=list.map(function(s){
     return '<article class="card">'
       +'<div class="card-top"><div class="avatar" style="background:'+avColor(s.author)+'">'+initials(s.author)+'</div>'
-      +'<div style="min-width:0"><h3 onclick="openSnippet('+s.id+')">'+esc(s.title)+'</h3>'
+      +'<div style="min-width:0"><h3 onclick="openSnippet('+s.id+')">'+esc(s.title)+(s.isNew?'<span class="new-badge">Naya</span>':'')+'</h3>'
       +'<div class="meta">@'+esc(s.author)+' · '+ageLabel(s.ageH)+'</div></div>'
       +'<span class="lang-badge"><span class="lang-dot" style="background:'+(LANG_COLORS[s.lang]||"#8b949e")+'"></span>'+s.lang+'</span></div>'
       +'<p class="desc">'+esc(s.desc)+'</p>'
@@ -940,7 +966,10 @@ var CHALLENGES = [
   {title:"Countdown timer 10 se 0 tak", desc:"Start dabane par 10 se ginati ulta chale, 0 par 'Ho gaya!' dikhe. setInterval ka sahi use seekhne ka best tareeka.", starter:"js"},
   {title:"Glass card apne naam ke saath", desc:"Upar wale glassmorphism snippet ko fork karo aur apne naam, photo ki jagah emoji-free avatar aur ek line ke intro ke saath apna profile card banao.", starter:"css"},
   {title:"Palindrome check karo — string ulta karke", desc:"Ek word ulta karke dekho wahi banta hai ya nahi; 'madam', 'level' jaise words try karo.", starter:"js"},
-  {title:"Ek simple calculator banao — HTML + JS", desc:"Do number lo, + - * / wale button dabao aur answer dikhao; zero se divide par '0 se divide nahi hota' dikhao.", starter:"html"}
+  {title:"Ek simple calculator banao — HTML + JS", desc:"Do number lo, + - * / wale button dabao aur answer dikhao; zero se divide par '0 se divide nahi hota' dikhao.", starter:"html"},
+  {title:"FizzBuzz — 1 se 100 tak", desc:"1 se 100 tak number chhapao; 3 se divide hone par 'Fizz', 5 se hone par 'Buzz', dono se hone par 'FizzBuzz' likho. Interview ka classic sawal.", starter:"js"},
+  {title:"Random password generator banao", desc:"Ek button dabao aur 12 akshar ka strong password bane — capital, chhota akshar, number aur symbol mix ho. Math.random ka sahi use seekho.", starter:"js"},
+  {title:"Anagram check karo", desc:"'listen' aur 'silent' ek hi letters se bane hain ya nahi, ye batane wala function likho (Python ya JavaScript, koi bhi language).", starter:"js"}
 ];
 var todayChallenge = CHALLENGES[Math.floor(Date.now()/86400000) % CHALLENGES.length];
 function renderChallenge(){
