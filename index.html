@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#010409">
 <title>CodeShare — Free Code Snippets Share Karo, Code Seekho | Python, JavaScript, React</title>
-<meta name="description" content="CodeShare par 25 free ready-made code snippets copy karo aur apna code share karo — Python, JavaScript, React, Node.js, SQL aur HTML/CSS ke examples Hindi me samjhaye gaye. Bina install kiye online Playground me code chalao bhi.">
+<meta name="description" content="CodeShare par 28 free ready-made code snippets copy karo aur apna code share karo — Python, JavaScript, React, Node.js, SQL aur HTML/CSS ke examples Hindi me samjhaye gaye. Bina install kiye online Playground me code chalao bhi.">
 <meta name="keywords" content="code share, free code snippets, python code examples, javascript code, react hooks example, code seekho hindi me, programming hindi, online code playground, api code example, sql query examples">
 <meta name="robots" content="index, follow">
 <meta name="author" content="CodeShare">
@@ -17,7 +17,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CodeShare">
 <meta property="og:title" content="CodeShare — Code share karo, code seekho">
-<meta property="og:description" content="25 free ready-made code snippets copy karo, apna code duniya ke saath share karo, aur Playground me bina install kiye code chalao.">
+<meta property="og:description" content="28 free ready-made code snippets copy karo, apna code duniya ke saath share karo, aur Playground me bina install kiye code chalao.">
 <meta property="og:url" content="https://rajan7990kumarparta-bot.github.io/codeshare/">
 <meta property="og:image" content="https://rajan7990kumarparta-bot.github.io/codeshare/assets/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -487,7 +487,7 @@ footer{border-top:1px solid var(--line2);background:var(--bg2)}
               <option>JavaScript</option><option>TypeScript</option><option>Python</option>
               <option>HTML/CSS</option><option>HTML</option><option>React</option><option>Node.js</option>
               <option>Java</option><option>C++</option><option>Go</option><option>SQL</option>
-              <option>PHP</option><option>Flutter</option><option>Rust</option><option>Other</option>
+              <option>PHP</option><option>Flutter</option><option>Rust</option><option>Bash</option><option>Other</option>
             </select>
           </div>
           <div>
@@ -528,7 +528,7 @@ footer{border-top:1px solid var(--line2);background:var(--bg2)}
   <div class="foot">
     <span class="logo"><span class="logo-mark" style="width:27px;height:27px;font-size:12px;border-radius:7px">&lt;/&gt;</span>Code<span>Share</span></span>
     <span>Code share karo, code seekho — developers ki khuli community.</span>
-    <span>Last updated: 24 December 2026</span>
+    <span>Last updated: 25 December 2026</span>
     <nav aria-label="Footer">
       <button onclick="showView('explore')">Explore</button>
       <button onclick="showView('playground')">Playground</button>
@@ -569,10 +569,22 @@ footer{border-top:1px solid var(--line2);background:var(--bg2)}
 <script>
 "use strict";
 /* ---------------- data: starter collection ---------------- */
-var LANG_COLORS = {JavaScript:"#f1e05a",TypeScript:"#3178c6",Python:"#3572A5","HTML/CSS":"#e34c26",HTML:"#e34c26",React:"#61dafb","Node.js":"#3fb950",Java:"#b07219","C++":"#f34b7d",Go:"#00ADD8",SQL:"#e38c00",PHP:"#4F5D95",Flutter:"#02569B",Rust:"#dea584",CSS:"#1572B6",Other:"#8b949e"};
-var EXT = {JavaScript:"js",TypeScript:"ts",Python:"py","HTML/CSS":"html",HTML:"html",React:"jsx","Node.js":"js",Java:"java","C++":"cpp",Go:"go",SQL:"sql",PHP:"php",Flutter:"dart",Rust:"rs",CSS:"css",Other:"txt"};
+var LANG_COLORS = {JavaScript:"#f1e05a",TypeScript:"#3178c6",Python:"#3572A5","HTML/CSS":"#e34c26",HTML:"#e34c26",React:"#61dafb","Node.js":"#3fb950",Java:"#b07219","C++":"#f34b7d",Go:"#00ADD8",SQL:"#e38c00",PHP:"#4F5D95",Flutter:"#02569B",Rust:"#dea584",Bash:"#89e051",CSS:"#1572B6",Other:"#8b949e"};
+var EXT = {JavaScript:"js",TypeScript:"ts",Python:"py","HTML/CSS":"html",HTML:"html",React:"jsx","Node.js":"js",Java:"java","C++":"cpp",Go:"go",SQL:"sql",PHP:"php",Flutter:"dart",Rust:"rs",Bash:"sh",CSS:"css",Other:"txt"};
 
 var snippets = [
+{id:26,title:"Copy to clipboard button — ek click me",author:"starter-collection",lang:"JavaScript",topic:"Frontend",isNew:true,
+ desc:"Button dabate hi text copy ho jaye — navigator.clipboard se, purane browser ke liye fallback ke saath.",
+ tags:["clipboard","copy","javascript"],likes:0,forks:0,ageH:0,
+ code:"async function copyText(text) {\n  try {\n    await navigator.clipboard.writeText(text);\n    alert(\"Copy ho gaya!\");\n  } catch (err) {\n    const ta = document.createElement(\"textarea\");\n    ta.value = text;\n    document.body.appendChild(ta);\n    ta.select();\n    document.execCommand(\"copy\");\n    ta.remove();\n    alert(\"Copy ho gaya!\");\n  }\n}\n// Use: <button onclick=\"copyText('Hello')\">Copy karo</button>"},
+{id:27,title:"Image resize karo — Pillow se, folder bhar ki",author:"starter-collection",lang:"Python",topic:"Utilities",isNew:true,
+ desc:"Ek folder ki saari JPG images ko 800px chauda banao — pehle pip install Pillow chalao.",
+ tags:["pillow","image","resize"],likes:0,forks:0,ageH:0,
+ code:"from PIL import Image\nfrom pathlib import Path\n\nfor img_path in Path(\"images\").glob(\"*.jpg\"):\n    img = Image.open(img_path)\n    w, h = img.size\n    new_h = int(h * 800 / w)\n    img.resize((800, new_h)).save(f\"images/small_{img_path.name}\")\n    print(img_path.name, \"-> 800x\", new_h)"},
+{id:28,title:"Daily backup script — tar + date se",author:"starter-collection",lang:"Bash",topic:"Utilities",isNew:true,
+ desc:"Aaj ki date ke naam se apne project ka backup banao — roz chalao to roz alag file banegi.",
+ tags:["bash","backup","tar"],likes:0,forks:0,ageH:0,
+ code:"#!/bin/bash\nDATE=$(date +%Y-%m-%d)\ntar -czf \"backup-$DATE.tar.gz\" ~/myproject\necho \"Backup ban gaya: backup-$DATE.tar.gz\""},
 {id:23,title:"Bulk file rename — ek folder ke saare files ek saath",author:"starter-collection",lang:"Python",topic:"Utilities",isNew:true,
  desc:"Ek folder ke saare JPG files ko photo_001, photo_002... naam do — ek loop me, bina kisi tool ke.",
  tags:["file","rename","python"],likes:0,forks:0,ageH:0,
@@ -865,8 +877,8 @@ function showView(name){
 
 /* ---------------- playground ---------------- */
 var pg={ tab:"html",
-  html:'<div class="card">\n  <h1>Namaste, CodeShare!</h1>\n  <p>Button dabao aur dekho kya hota hai.</p>\n  <button id="btn">Click karo</button>\n  <p id="count">0 baar click hua</p>\n</div>',
-  css:'body {\n  font-family: system-ui, sans-serif;\n  display: grid; place-items: center;\n  min-height: 100vh; margin: 0;\n  background: #0d1117; color: #e6edf3;\n}\n.card { text-align: center; padding: 32px; }\nbutton {\n  background: #238636; color: #fff; border: 0;\n  padding: 12px 26px; border-radius: 9px;\n  font-size: 16px; cursor: pointer;\n}\nbutton:hover { background: #2ea043; }',
+  html:'<div class="card">\n  <h2>Namaste, CodeShare!</h2>\n  <p>Button dabao aur dekho kya hota hai.</p>\n  <button id="btn">Click karo</button>\n  <p id="count">0 baar click hua</p>\n</div>',
+  css:'body {\n  font-family: system-ui, sans-serif;\n  display: grid; place-items: center;\n  min-height: 100vh; margin: 0;\n  background: #0d1117; color: #e6edf3;\n}\n.card { text-align: center; padding: 32px; }\n.card h2 { font-size: 2em; margin: 0.67em 0; }\nbutton {\n  background: #238636; color: #fff; border: 0;\n  padding: 12px 26px; border-radius: 9px;\n  font-size: 16px; cursor: pointer;\n}\nbutton:hover { background: #2ea043; }',
   js:'let n = 0;\ndocument.getElementById("btn")\n  .addEventListener("click", () => {\n    n++;\n    document.getElementById("count").textContent =\n      n + " baar click hua";\n  });'
 };
 function pgTab(tab,btn){
@@ -969,7 +981,8 @@ var CHALLENGES = [
   {title:"Ek simple calculator banao — HTML + JS", desc:"Do number lo, + - * / wale button dabao aur answer dikhao; zero se divide par '0 se divide nahi hota' dikhao.", starter:"html"},
   {title:"FizzBuzz — 1 se 100 tak", desc:"1 se 100 tak number chhapao; 3 se divide hone par 'Fizz', 5 se hone par 'Buzz', dono se hone par 'FizzBuzz' likho. Interview ka classic sawal.", starter:"js"},
   {title:"Random password generator banao", desc:"Ek button dabao aur 12 akshar ka strong password bane — capital, chhota akshar, number aur symbol mix ho. Math.random ka sahi use seekho.", starter:"js"},
-  {title:"Anagram check karo", desc:"'listen' aur 'silent' ek hi letters se bane hain ya nahi, ye batane wala function likho (Python ya JavaScript, koi bhi language).", starter:"js"}
+  {title:"Anagram check karo", desc:"'listen' aur 'silent' ek hi letters se bane hain ya nahi, ye batane wala function likho (Python ya JavaScript, koi bhi language).", starter:"js"},
+  {title:"Vowel count karo — string me kitne vowels hain", desc:"'hello world' me kitne vowels (a, e, i, o, u) hain, ye ginne wala function likho.", starter:"js"}
 ];
 var todayChallenge = CHALLENGES[Math.floor(Date.now()/86400000) % CHALLENGES.length];
 function renderChallenge(){
